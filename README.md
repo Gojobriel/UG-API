@@ -147,3 +147,7 @@ python -m twine upload --repository testpypi dist/*
 ## License
 
 AGPL-3.0-or-later - Educational use only. Respect UG's ToS.
+
+---
+
+<sub>If you find this useful: [Support via PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=WHWRLDWSEH6YL)</sub>
