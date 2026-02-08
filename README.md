@@ -2,6 +2,9 @@
 
 Python library to download your favorited tabs from Ultimate-Guitar.com.
 
+[![PyPI version](https://badge.fury.io/py/ultimate-guitar-scraper.svg)](https://pypi.org/project/ultimate-guitar-scraper/)
+[![PyPI - Downloads](https://img.shields.io/pypi/dm/ultimate-guitar-scraper)](https://pypi.org/project/ultimate-guitar-scraper/)
+
 ## What Works
 
 - **Favorites**: Download all your liked tabs (requires cookies)
@@ -11,15 +14,25 @@ Python library to download your favorited tabs from Ultimate-Guitar.com.
 
 **Search is broken.** Cloudflare blocks automated searches pretty consistently. If you want to help fix this, PRs are welcome. For now, use the UG website to find tabs, favorite them, then use this to download.
 
-## Setup
+## Installation
+
+### From PyPI (recommended)
 
 ```bash
-pip install -r requirements.txt
+pip install ultimate-guitar-scraper
 ```
 
-Optional for Cloudflare bypass:
+For Cloudflare bypass support:
 ```bash
-pip install playwright
+pip install ultimate-guitar-scraper[cloudflare]
+```
+
+### From source
+
+```bash
+git clone https://github.com/yourusername/ug_api.git
+cd ug_api
+pip install -e .
 ```
 
 ## Usage
@@ -27,7 +40,7 @@ pip install playwright
 Get your cookies from browser DevTools (F12 → Application → Cookies → ultimate-guitar.com). You need `SESSIONUG` and `bbsessionhash`.
 
 ```python
-from ug_scraper import UGScraper
+from ug_api import UGScraper
 
 cookies = {
     'SESSIONUG': 'your_session_cookie_here',
@@ -111,6 +124,26 @@ Download tab content from a URL.
 
 Search functionality needs work. If you figure out a way around Cloudflare's bot detection, please submit a PR.
 
+## Publishing to PyPI
+
+To publish this package:
+
+```bash
+# Install build tools
+pip install build twine
+
+# Build the package
+python -m build
+
+# Upload to PyPI (you'll need PyPI account credentials)
+python -m twine upload dist/*
+```
+
+For TestPyPI (testing):
+```bash
+python -m twine upload --repository testpypi dist/*
+```
+
 ## License
 
-MIT - Educational use only. Respect UG's ToS.
+AGPL-3.0-or-later - Educational use only. Respect UG's ToS.

@@ -1,4 +1,4 @@
-from ug_scraper import UGScraper
+from ug_api import UGScraper
 
 # Replace with your actual cookies from browser DevTools
 cookies = {

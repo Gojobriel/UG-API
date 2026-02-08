@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ultimate-guitar-scraper"
+version = "0.1.1"
+description = "Python library to download your favorited tabs from Ultimate-Guitar.com"
+readme = "README.md"
+requires-python = ">=3.7"
+license = "AGPL-3.0-or-later"
+authors = [
+    {name = "Gabriel", email = "your-email@example.com"}
+]
+keywords = ["ultimate-guitar", "tabs", "guitar", "scraper", "music"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+]
+
+[project.optional-dependencies]
+cloudflare = ["playwright>=1.40.0"]
+dev = ["build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/ug_api"
+Repository = "https://github.com/yourusername/ug_api"
+Issues = "https://github.com/yourusername/ug_api/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ug_api*"]
+exclude = ["tests*", "__pycache__*"]
